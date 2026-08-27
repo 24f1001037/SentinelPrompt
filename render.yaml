@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sentinelprompt-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CORS_ORIGINS
+        value: https://sentinelprompt-frontend.onrender.com
+
+  - type: web
+    name: sentinelprompt-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE
+        value: https://sentinelprompt-backend.onrender.com

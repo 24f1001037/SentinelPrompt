@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # VITE_API_BASE is used by the browser (client-side) -> host-published port.
+        VITE_API_BASE: "http://localhost:8000"
+        # VITE_DEFAULT_TARGET_URL is only a form default; the actual request is made
+        # by the backend container, so it must use the Compose service name, not
+        # "localhost" (which inside a container refers to itself, not the mock-target
+        # container).
+        VITE_DEFAULT_TARGET_URL: "http://mock-target:9000/chat"
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+      - mock-target
+    restart: unless-stopped
+
+  mock-target:
+    build: ./backend
+    command: python mock_target.py
+    ports:
+      - "9000:9000"
+    restart: unless-stopped
+
+volumes:
+  backend_data:

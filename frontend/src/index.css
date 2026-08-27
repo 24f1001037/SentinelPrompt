@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #05070d;
+  --bg-panel: #0c1220;
+  --bg-panel-2: #111a2e;
+  --border-dim: #1e2b45;
+  --accent: #64ffda;
+  --accent-2: #7c8cff;
+  --danger: #ff3860;
+  --warn: #ff8c42;
+  --caution: #ffd23f;
+  --safe: #4ecdc4;
+  --text-hi: #e6f1ff;
+  --text-dim: #8ea3c9;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-hi);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--border-dim); border-radius: 8px; }
+
+.glass {
+  background: rgba(17, 26, 46, 0.55);
+  border: 1px solid var(--border-dim);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glow-text {
+  text-shadow: 0 0 18px rgba(100, 255, 218, 0.45);
+}
+
+.mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.5); }
+  100% { box-shadow: 0 0 0 16px rgba(100, 255, 218, 0); }
+}
+
+@keyframes drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 400px 400px; }
+}
+
+@keyframes flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.6; }
+  98% { opacity: 1; }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(100, 255, 218, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 255, 218, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  animation: drift 30s linear infinite;
+}
+
+.severity-critical { color: var(--danger); }
+.severity-high { color: var(--warn); }
+.severity-medium { color: var(--caution); }
+.severity-low, .severity-info { color: var(--safe); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
